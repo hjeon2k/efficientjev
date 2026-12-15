@@ -1,0 +1,575 @@
+/* Academic Project Page Template — EfficientJev
+   Clean Bulma/Nerfies-inspired static stylesheet (self-contained, responsive, zero external CSS dependency). */
+
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f5f6f8;
+  --ink: #24292f;
+  --ink-strong: #111827;
+  --ink-muted: #4b5563;
+  --ink-subtle: #6b7280;
+  --line: #e5e7eb;
+  --accent: #1b6e3c;
+  --accent-bg: #edf7f1;
+  --accent-border: #bfe3cd;
+  --link: #2563eb;
+  --link-hover: #1d4ed8;
+  --btn-bg: #363636;
+  --btn-hover: #1f2937;
+  --card-shadow: 0 6px 24px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.05);
+  --font-display: 'Google Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Noto Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Containers & Sections */
+.section {
+  padding: 3.25rem 1.5rem;
+}
+
+.section.is-alt {
+  background: var(--bg-alt);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.container {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.container.is-narrow {
+  max-width: 820px;
+}
+
+/* Hero Header */
+.hero {
+  padding: 3.5rem 1.5rem 2.25rem;
+  text-align: center;
+}
+
+.hero .container {
+  max-width: 1260px;
+}
+
+.venue-badge {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.28rem 0.9rem;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.publication-title {
+  margin: 0 auto 1.35rem;
+  max-width: none;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.6vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--ink-strong);
+}
+
+.publication-authors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--ink);
+  margin-bottom: 0.65rem;
+}
+
+.author-block {
+  white-space: nowrap;
+}
+
+.author-block sup {
+  font-size: 0.7em;
+  color: var(--ink-muted);
+  margin-left: 1px;
+}
+
+.publication-affiliations {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1.6rem;
+  font-size: 1rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.35rem;
+}
+
+.publication-affiliations sup {
+  font-size: 0.72em;
+  font-weight: 700;
+  margin-right: 2px;
+}
+
+.corresponding-note {
+  font-size: 0.88rem;
+  color: var(--ink-subtle);
+  margin-bottom: 1.65rem;
+}
+
+/* Pill Action Buttons (Academic Project Page Template classic style) */
+.publication-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.58rem 1.2rem;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1;
+  transition: background 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+}
+
+.link-btn:hover {
+  background: var(--btn-hover);
+  color: #ffffff;
+  text-decoration: none;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.18);
+}
+
+.link-btn svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.link-btn.is-disabled {
+  background: #e5e7eb;
+  color: #6b7280;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Teaser Video */
+.teaser-section {
+  padding: 0.5rem 1.5rem 3.25rem;
+}
+
+.video-card {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow);
+}
+
+.video-card video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #ffffff;
+}
+
+.teaser-caption {
+  margin: 1.2rem auto 0;
+  max-width: 880px;
+  text-align: center;
+  font-size: 1.02rem;
+  color: var(--ink);
+}
+
+/* Headline Metric Strip */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.metric-card {
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.15rem 1.2rem;
+  text-align: center;
+}
+
+.metric-card.is-ours {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+}
+
+.metric-value {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+  line-height: 1.2;
+}
+
+.metric-card.is-ours .metric-value {
+  color: var(--accent);
+}
+
+.metric-label {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+/* Section Typography */
+.section-title {
+  margin: 0 0 1.4rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink-strong);
+}
+
+.prose {
+  font-size: 1.03rem;
+  color: var(--ink);
+}
+
+.prose p {
+  margin: 0 0 1rem;
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+.abstract-text {
+  text-align: justify;
+  font-size: 1.04rem;
+}
+
+/* Figure Cards */
+.figure-card {
+  margin: 1.65rem 0 0;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem 1rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.figure-card img {
+  margin: 0 auto;
+  border-radius: 4px;
+}
+
+.figure-caption {
+  margin-top: 0.85rem;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+  text-align: left;
+}
+
+/* Contribution / Bullet Cards */
+.cards-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.info-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.2rem 1.25rem;
+}
+
+.section:not(.is-alt) .info-card {
+  background: var(--bg-alt);
+}
+
+.info-card-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.info-card h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+}
+
+.info-card p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+/* Tabs for Figures */
+.tab-bar {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.15rem;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  appearance: none;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: var(--ink-muted);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.48rem 1.05rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.tab-btn:hover {
+  border-color: #9ca3af;
+  color: var(--ink-strong);
+}
+
+.tab-btn.is-active {
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
+  color: #ffffff;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.is-active {
+  display: block;
+}
+
+/* Bullet List */
+.clean-list {
+  margin: 1.35rem 0 0;
+  padding-left: 1.3rem;
+  font-size: 0.99rem;
+}
+
+.clean-list li {
+  margin-bottom: 0.65rem;
+}
+
+.clean-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* BibTeX */
+.bibtex-wrap {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.bibtex-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 1rem;
+  background: #f9fafb;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.copy-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.78rem;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.copy-btn:hover {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+.copy-btn.is-copied {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+pre.bibtex-code {
+  margin: 0;
+  padding: 1.15rem 1.25rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #1f2937;
+}
+
+/* Footer */
+.site-footer {
+  padding: 2.5rem 1.5rem 3rem;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--ink-subtle);
+  border-top: 1px solid var(--line);
+}
+
+.site-footer p {
+  margin: 0 auto 0.45rem;
+  max-width: 760px;
+}
+
+/* Scroll-to-Top Button */
+.scroll-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+  z-index: 40;
+}
+
+.scroll-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.scroll-top:hover {
+  transform: translateY(-2px);
+}
+
+/* 2x2 Ablations Grid (all 4 paper ablation figures visible side-by-side) */
+.ablations-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+  margin-top: 1.2rem;
+}
+
+.ablations-grid .figure-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ablation-card-title {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 820px) {
+  .publication-title br {
+    display: none;
+  }
+  .metrics-grid,
+  .cards-3,
+  .ablations-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    padding: 2.5rem 1.1rem 1.6rem;
+  }
+  .section {
+    padding: 2.4rem 1.1rem;
+  }
+  .abstract-text {
+    text-align: left;
+  }
+}
